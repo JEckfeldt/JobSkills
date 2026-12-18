@@ -66,4 +66,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [002-python-boilerplate](commits/002-python-boilerplate/notes.md) | `a716c1b` | Added the Python project scaffold, gitignore, tests, and documentation |
 | [003-record-boilerplate-hash](commits/003-record-boilerplate-hash/notes.md) | `8ab2040` | Recorded the boilerplate commit hash in the documentation notes |
 | [004-socal-2026-filter](commits/004-socal-2026-filter/notes.md) | `5c9c99c` | Downloaded Built In and filtered 2026 Southern California postings |
-| [005-eligible-cs-skill-groups](commits/005-eligible-cs-skill-groups/notes.md) | pending | Extracted requirements, kept eligible CS jobs, and grouped them by skills |
+| [005-eligible-cs-skill-groups](commits/005-eligible-cs-skill-groups/notes.md) | `7270895` | Extracted requirements, kept eligible CS jobs, and grouped them by skills |

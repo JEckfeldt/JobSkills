@@ -1,6 +1,6 @@
 # 005 — Eligible CS jobs and skill groups
 
-- **Commit:** pending
+- **Commit:** `7270895`
 - **Date:** 2026-12-18
 - **Message:** Extract requirements and keep CS jobs that match the candidate profile
 
