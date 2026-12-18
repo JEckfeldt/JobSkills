@@ -62,4 +62,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [001-initial-commit](commits/001-initial-commit/notes.md) | `a17b215` | Created the repository with a short README |
 | [002-python-boilerplate](commits/002-python-boilerplate/notes.md) | `a716c1b` | Added the Python project scaffold, gitignore, tests, and documentation |
 | [003-record-boilerplate-hash](commits/003-record-boilerplate-hash/notes.md) | `8ab2040` | Recorded the boilerplate commit hash in the documentation notes |
-| [004-socal-2026-filter](commits/004-socal-2026-filter/notes.md) | pending | Downloaded Built In and filtered 2026 Southern California postings |
+| [004-socal-2026-filter](commits/004-socal-2026-filter/notes.md) | `5c9c99c` | Downloaded Built In and filtered 2026 Southern California postings |

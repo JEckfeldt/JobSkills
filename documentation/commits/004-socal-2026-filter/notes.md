@@ -1,6 +1,6 @@
 # 004 — 2026 Southern California filter
 
-- **Commit:** pending
+- **Commit:** `5c9c99c`
 - **Date:** 2026-12-17
 - **Message:** Download Built In postings and filter the 2026 Southern California slice
 
