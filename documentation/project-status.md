@@ -42,4 +42,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | Folder | Commit | Summary |
 | --- | --- | --- |
 | [001-initial-commit](commits/001-initial-commit/notes.md) | `a17b215` | Created the repository with a short README |
-| [002-python-boilerplate](commits/002-python-boilerplate/notes.md) | this commit | Added the Python project scaffold, gitignore, tests, and documentation |
+| [002-python-boilerplate](commits/002-python-boilerplate/notes.md) | `a716c1b` | Added the Python project scaffold, gitignore, tests, and documentation |

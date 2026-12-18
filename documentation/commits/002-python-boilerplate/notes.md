@@ -1,6 +1,6 @@
 # 002 — Python boilerplate
 
-- **Commit:** recorded in `documentation/project-status.md` after this commit lands
+- **Commit:** `a716c1b`
 - **Date:** 2026-12-17
 - **Message:** Add Python boilerplate, project docs, and Southern California helpers
 
