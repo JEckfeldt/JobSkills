@@ -7,6 +7,8 @@ import re
 from jobskills.config import SOUTHERN_CALIFORNIA_TERMS
 
 _WHITESPACE = re.compile(r"\s+")
+_SEGMENT_SPLIT = re.compile(r"\s*[;|]\s*")
+_CALIFORNIA = re.compile(r"(?:\bca\b|california)")
 
 
 def normalize_location(value: str | None) -> str:
@@ -15,9 +17,28 @@ def normalize_location(value: str | None) -> str:
     return _WHITESPACE.sub(" ", str(value)).strip().lower()
 
 
+def _segments(location: str) -> list[str]:
+    return [part for part in _SEGMENT_SPLIT.split(location) if part]
+
+
+def _has_california_context(text: str) -> bool:
+    return bool(_CALIFORNIA.search(text))
+
+
+def _segment_is_southern_california(segment: str) -> bool:
+    text = normalize_location(segment)
+    if not text:
+        return False
+    if "southern california" in text or "socal" in text:
+        return True
+    if not _has_california_context(text):
+        return False
+    return any(term in text for term in SOUTHERN_CALIFORNIA_TERMS)
+
+
 def is_southern_california(location: str | None) -> bool:
-    """Return True when a posting location looks like San Diego to Los Angeles."""
+    """Return True when any listed place is in the first Southern California slice."""
     text = normalize_location(location)
     if not text:
         return False
-    return any(term in text for term in SOUTHERN_CALIFORNIA_TERMS)
+    return any(_segment_is_southern_california(segment) for segment in _segments(text))

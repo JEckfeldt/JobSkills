@@ -8,10 +8,17 @@ DATA_INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
 DATA_PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DATA_EXTERNAL_DIR = PROJECT_ROOT / "data" / "external"
 
-# First geographic scope: San Diego through Los Angeles.
-# Additional regions can be added after this slice is working.
-DEFAULT_REGION = "southern_california"
+BUILTIN_PARQUET_URL = "https://storage.stapply.ai/jobs/v1/builtin/jobs.parquet"
+BUILTIN_RAW_FILENAME = "builtin_jobs.parquet"
+SOCAL_2026_FILENAME = "socal_2026_builtin.parquet"
+SOCAL_2026_TITLES_FILENAME = "socal_2026_title_counts.csv"
 
+# First geographic scope: San Diego through Los Angeles, plus nearby Southern California cities.
+DEFAULT_REGION = "southern_california"
+TARGET_YEAR = 2026
+
+# Cities and labels that identify the first Southern California slice.
+# Ambiguous names such as Pasadena or Glendale are accepted only with California context.
 SOUTHERN_CALIFORNIA_TERMS = (
     "san diego",
     "chula vista",
@@ -22,6 +29,13 @@ SOUTHERN_CALIFORNIA_TERMS = (
     "san marcos",
     "encinitas",
     "la jolla",
+    "la mesa",
+    "national city",
+    "poway",
+    "santee",
+    "vista",
+    "del mar",
+    "solana beach",
     "irvine",
     "anaheim",
     "santa ana",
@@ -29,8 +43,23 @@ SOUTHERN_CALIFORNIA_TERMS = (
     "costa mesa",
     "newport beach",
     "orange county",
+    "orange",
     "fullerton",
     "garden grove",
+    "brea",
+    "tustin",
+    "buena park",
+    "aliso viejo",
+    "lake forest",
+    "mission viejo",
+    "laguna beach",
+    "laguna niguel",
+    "san clemente",
+    "yorba linda",
+    "fountain valley",
+    "westminster",
+    "cypress",
+    "placentia",
     "los angeles",
     "long beach",
     "santa monica",
@@ -43,6 +72,50 @@ SOUTHERN_CALIFORNIA_TERMS = (
     "el segundo",
     "playa vista",
     "marina del rey",
+    "beverly hills",
+    "west hollywood",
+    "hollywood",
+    "hawthorne",
+    "gardena",
+    "carson",
+    "cerritos",
+    "lakewood",
+    "downey",
+    "whittier",
+    "norwalk",
+    "compton",
+    "el monte",
+    "pomona",
+    "west covina",
+    "city of industry",
+    "diamond bar",
+    "la mirada",
+    "santa fe springs",
+    "commerce",
+    "calabasas",
+    "woodland hills",
+    "van nuys",
+    "sherman oaks",
+    "north hollywood",
+    "studio city",
+    "valencia",
+    "santa clarita",
+    "westlake village",
+    "thousand oaks",
+    "camarillo",
+    "oxnard",
+    "simi valley",
+    "ventura",
+    "ontario",
+    "riverside",
+    "san bernardino",
+    "rancho cucamonga",
+    "corona",
+    "redlands",
+    "fontana",
+    "moreno valley",
+    "temecula",
+    "murrieta",
     "southern california",
     "socal",
 )

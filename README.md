@@ -120,10 +120,11 @@ pip install -e .
 
 4. Copy `.env.example` to `.env` only if a later download or API step needs credentials. Do not commit secrets.
 
-5. Download the Built In Parquet snapshot into `data/raw/`. Source files stay local and are ignored by git.
+5. Download the Built In Parquet snapshot and keep the 2026 Southern California rows. Source and interim files stay local and are ignored by git.
 
 ```bash
-python -c "from pathlib import Path; import urllib.request; Path('data/raw').mkdir(parents=True, exist_ok=True); urllib.request.urlretrieve('https://storage.stapply.ai/jobs/v1/builtin/jobs.parquet', 'data/raw/builtin_jobs.parquet')"
+python -m jobskills download
+python -m jobskills filter-socal-2026
 ```
 
 6. Run tests:
@@ -144,14 +145,14 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The repository is scaffolded for Python data work: package layout, dependencies, Southern California location helpers, and tests. The first source is the 2025-2026 Built In snapshot. Dataset download, cleaning, skill extraction, and the first cleaned export are the next implementation steps.
+The Built In snapshot can be downloaded and filtered to 2026 Southern California postings. The current local slice has 10,442 postings from 2026-03-13 through 2026-12-17. Skill extraction, years-of-experience extraction, and the cleaned analysis dataset are the next implementation steps.
 
 Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md).
 
 ## Open decisions
 
-These can wait until the Built In file is loaded locally:
+These can wait until skill and experience extraction starts:
 
-- How tightly to filter CS titles after seeing the Southern California rows
+- How tightly to filter CS titles from the 10,442 Southern California rows
 - How extracted skills and years of experience will be stored in the cleaned table
 - Which title groups emerge from the data
