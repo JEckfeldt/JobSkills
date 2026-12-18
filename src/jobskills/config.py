@@ -12,6 +12,12 @@ BUILTIN_PARQUET_URL = "https://storage.stapply.ai/jobs/v1/builtin/jobs.parquet"
 BUILTIN_RAW_FILENAME = "builtin_jobs.parquet"
 SOCAL_2026_FILENAME = "socal_2026_builtin.parquet"
 SOCAL_2026_TITLES_FILENAME = "socal_2026_title_counts.csv"
+ELIGIBLE_JOBS_FILENAME = "eligible_cs_jobs.parquet"
+SKILL_GROUPS_FILENAME = "skill_groups.csv"
+
+# Candidate profile used for the first eligibility pass.
+CANDIDATE_MAX_BACHELOR_YEARS = 2
+CANDIDATE_MAX_MASTER_YEARS = 0
 
 # First geographic scope: San Diego through Los Angeles, plus nearby Southern California cities.
 DEFAULT_REGION = "southern_california"

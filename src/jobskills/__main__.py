@@ -6,6 +6,7 @@ import argparse
 
 from jobskills.download import download_builtin_snapshot
 from jobskills.filter_postings import build_socal_2026_slice, title_counts
+from jobskills.pipeline import build_eligible_dataset
 
 
 def main() -> None:
@@ -19,6 +20,10 @@ def main() -> None:
         "filter-socal-2026",
         help="Keep 2026 Southern California postings from the Built In snapshot",
     )
+    subparsers.add_parser(
+        "build-eligible",
+        help="Extract requirements and keep CS jobs that match the candidate profile",
+    )
 
     args = parser.parse_args()
     if args.command == "download":
@@ -26,11 +31,20 @@ def main() -> None:
         print(f"Saved {path}")
         return
 
-    output, titles_output, filtered = build_socal_2026_slice()
-    print(f"Wrote {len(filtered):,} postings to {output}")
-    print(f"Wrote title counts to {titles_output}")
-    print("Top titles:")
-    print(title_counts(filtered).head(20).to_string(index=False))
+    if args.command == "filter-socal-2026":
+        output, titles_output, filtered = build_socal_2026_slice()
+        print(f"Wrote {len(filtered):,} postings to {output}")
+        print(f"Wrote title counts to {titles_output}")
+        print("Top titles:")
+        print(title_counts(filtered).head(20).to_string(index=False))
+        return
+
+    jobs_path, groups_path, eligible, summary = build_eligible_dataset()
+    print(f"Wrote {len(eligible):,} eligible jobs to {jobs_path}")
+    print(f"Wrote {len(summary):,} skill groups to {groups_path}")
+    if not summary.empty:
+        print("Top skill groups:")
+        print(summary.head(15).to_string(index=False))
 
 
 if __name__ == "__main__":

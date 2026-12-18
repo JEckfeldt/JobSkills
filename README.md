@@ -125,6 +125,7 @@ pip install -e .
 ```bash
 python -m jobskills download
 python -m jobskills filter-socal-2026
+python -m jobskills build-eligible
 ```
 
 6. Run tests:
@@ -145,14 +146,14 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The Built In snapshot can be downloaded and filtered to 2026 Southern California postings. The current local slice has 10,442 postings from 2026-03-13 through 2026-12-17. Skill extraction, years-of-experience extraction, and the cleaned analysis dataset are the next implementation steps.
+The Built In snapshot is filtered to 2026 Southern California postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs are grouped by shared skills, and each group gets a unifying title built from those skills.
 
 Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md).
 
 ## Open decisions
 
-These can wait until skill and experience extraction starts:
+These can be refined after reviewing the first eligible-job groups:
 
-- How tightly to filter CS titles from the 10,442 Southern California rows
-- How extracted skills and years of experience will be stored in the cleaned table
-- Which title groups emerge from the data
+- Whether the skill dictionary should grow beyond the first common CS skills
+- Whether groups with no extracted skills need a second parsing pass
+- How tightly skill clusters should merge similar jobs
