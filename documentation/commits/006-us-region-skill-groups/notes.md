@@ -1,5 +1,6 @@
 # 006 — US region option and skill groups
 
+- **Commit:** `0a906ed`
 - **Date:** 2026-12-20
 - **Message:** Add a US location option and group eligible CS jobs nationwide
 
