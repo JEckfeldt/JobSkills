@@ -2,7 +2,7 @@
 
 JobSkills is a Python and data science project that builds a cleaned dataset of computer science job postings and measures how titles relate to requested skills, years of experience, and other notable posting details.
 
-The first geographic slice is Southern California, from San Diego through Los Angeles. Later passes can add more locations. Job-title groups will be decided after the data is in, by clustering the titles and requirements that actually appear.
+The pipeline can filter 2026 postings for Southern California, from San Diego through Los Angeles, or for the whole United States. Job-title groups are decided after the data is in, by clustering the skills and requirements that actually appear.
 
 The goal is to turn unstructured job ads into a structured dataset that can answer questions such as:
 
@@ -13,7 +13,7 @@ The goal is to turn unstructured job ads into a structured dataset that can answ
 
 ## What this project does
 
-1. **Collect** public job-posting datasets first. Official APIs or site collection can be added later if the datasets are missing fields or Southern California coverage.
+1. **Collect** public job-posting datasets first. Official APIs or site collection can be added later if the datasets are missing fields or location coverage.
 2. **Parse** each posting into fields such as title, company, location, description, and listed requirements.
 3. **Extract** requested skills, years of experience, education, and related signals from the posting text.
 4. **Analyze** the cleaned dataset to connect job titles with skills, experience, and other attributes.
@@ -38,8 +38,7 @@ public datasets  ->  raw postings  ->  cleaned records  ->  extracted skills / e
 ## Current scope
 
 - **Field:** computer science and related technical roles
-- **First location:** Southern California, San Diego to Los Angeles
-- **Later locations:** add more regions after the first slice is working
+- **Locations:** Southern California, San Diego to Los Angeles, and the whole United States
 - **Title groups:** decide from the collected data, not from a preset taxonomy
 - **First deliverable:** a cleaned dataset of titles, skills, and years of experience
 - **Posting dates:** 2025 or 2026 only
@@ -62,10 +61,10 @@ Download the Parquet file from [data.stapply.ai](https://data.stapply.ai/sources
 | Dataset | Why it is useful | Notes |
 | --- | --- | --- |
 | [Stapply Built In](https://data.stapply.ai/sources) | Current tech postings with titles, locations, dates, and full descriptions | Primary source; extract skills and experience from descriptions |
-| [Stapply Greenhouse / Lever / Ashby](https://data.stapply.ai/sources) | Additional 2025-2026 tech ATS postings with descriptions | Useful later if Built In needs more Southern California CS coverage |
+| [Stapply Greenhouse / Lever / Ashby](https://data.stapply.ai/sources) | Additional 2025-2026 tech ATS postings with descriptions | Useful later if Built In needs more CS coverage |
 | [Fliar Job Postings 2026](https://huggingface.co/datasets/fliarbi/job-postings-2026) | Structured skills and `experience_years` for Jan-Jun 2026 | 6% sample, no descriptions, CC BY-NC; secondary check only |
 
-If these files cannot support Southern California CS analysis, the next collection options are official APIs such as [USAJOBS](https://developer.usajobs.gov/) or [Adzuna](https://developer.adzuna.com/), then site collection only where terms allow it.
+If these files cannot support CS analysis, the next collection options are official APIs such as [USAJOBS](https://developer.usajobs.gov/) or [Adzuna](https://developer.adzuna.com/), then site collection only where terms allow it.
 
 ## Tech stack
 
@@ -120,13 +119,17 @@ pip install -e .
 
 4. Copy `.env.example` to `.env` only if a later download or API step needs credentials. Do not commit secrets.
 
-5. Download the Built In Parquet snapshot and keep the 2026 Southern California rows. Source and interim files stay local and are ignored by git.
+5. Download the Built In Parquet snapshot and keep the 2026 rows for a location. Source and interim files stay local and are ignored by git. `--region` accepts `socal` or `us`, and `socal` is the default.
 
 ```bash
 python -m jobskills download
-python -m jobskills filter-socal-2026
-python -m jobskills build-eligible
+python -m jobskills filter-2026 --region socal
+python -m jobskills build-eligible --region socal
+python -m jobskills filter-2026 --region us
+python -m jobskills build-eligible --region us
 ```
+
+`python -m jobskills filter-socal-2026` still builds the Southern California slice.
 
 6. Run tests:
 
@@ -146,7 +149,7 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The Built In snapshot is filtered to 2026 Southern California postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs are grouped by shared skills, and each group gets a unifying title built from those skills.
+The Built In snapshot can be filtered to 2026 Southern California or United States postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs are grouped by shared skills, and each group gets a unifying title built from those skills.
 
 Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md).
 

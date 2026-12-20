@@ -1,4 +1,4 @@
-from jobskills.locations import is_southern_california, normalize_location
+from jobskills.locations import is_southern_california, is_united_states, normalize_location
 
 
 def test_normalize_location_collapses_whitespace() -> None:
@@ -26,3 +26,10 @@ def test_southern_california_rejects_other_regions() -> None:
     assert not is_southern_california("Los Angeles, Arequipa, PER")
     assert not is_southern_california("")
     assert not is_southern_california(None)
+
+
+def test_united_states_uses_country_code() -> None:
+    assert is_united_states("Austin, TX, USA", "US")
+    assert is_united_states("Remote, USA", None)
+    assert not is_united_states("Toronto, ON, CAN", "CA")
+    assert not is_united_states("", None)

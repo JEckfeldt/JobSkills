@@ -12,8 +12,14 @@ BUILTIN_PARQUET_URL = "https://storage.stapply.ai/jobs/v1/builtin/jobs.parquet"
 BUILTIN_RAW_FILENAME = "builtin_jobs.parquet"
 SOCAL_2026_FILENAME = "socal_2026_builtin.parquet"
 SOCAL_2026_TITLES_FILENAME = "socal_2026_title_counts.csv"
+US_2026_FILENAME = "us_2026_builtin.parquet"
+US_2026_TITLES_FILENAME = "us_2026_title_counts.csv"
 ELIGIBLE_JOBS_FILENAME = "eligible_cs_jobs.parquet"
 SKILL_GROUPS_FILENAME = "skill_groups.csv"
+ELIGIBLE_JOBS_US_FILENAME = "eligible_cs_jobs_us.parquet"
+SKILL_GROUPS_US_FILENAME = "skill_groups_us.csv"
+SUPPORTED_REGIONS = ("socal", "us")
+DEFAULT_BUILD_REGION = "socal"
 
 # Candidate profile used for the first eligibility pass.
 CANDIDATE_MAX_BACHELOR_YEARS = 2

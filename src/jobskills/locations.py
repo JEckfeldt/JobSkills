@@ -1,4 +1,4 @@
-"""Location helpers for the first Southern California slice."""
+"""Location helpers for Southern California and United States slices."""
 
 from __future__ import annotations
 
@@ -42,3 +42,16 @@ def is_southern_california(location: str | None) -> bool:
     if not text:
         return False
     return any(_segment_is_southern_california(segment) for segment in _segments(text))
+
+
+def is_united_states(location: str | None, country_iso: str | None = None) -> bool:
+    """Return True when a posting is located in the United States."""
+    if country_iso is not None and str(country_iso).strip():
+        return str(country_iso).strip().upper() == "US"
+    text = normalize_location(location)
+    if not text:
+        return False
+    return bool(
+        re.search(r"\busa\b|\bunited states\b|,\s*us\b", text)
+        or is_southern_california(location)
+    )

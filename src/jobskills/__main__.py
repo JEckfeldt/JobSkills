@@ -4,9 +4,19 @@ from __future__ import annotations
 
 import argparse
 
+from jobskills.config import DEFAULT_BUILD_REGION, SUPPORTED_REGIONS
 from jobskills.download import download_builtin_snapshot
-from jobskills.filter_postings import build_socal_2026_slice, title_counts
+from jobskills.filter_postings import build_region_slice, title_counts
 from jobskills.pipeline import build_eligible_dataset
+
+
+def _add_region_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--region",
+        choices=SUPPORTED_REGIONS,
+        default=DEFAULT_BUILD_REGION,
+        help="Location slice to build: socal or us",
+    )
 
 
 def main() -> None:
@@ -16,14 +26,22 @@ def main() -> None:
     download_parser = subparsers.add_parser("download", help="Download the Built In snapshot")
     download_parser.add_argument("--force", action="store_true", help="Download even if the file exists")
 
-    subparsers.add_parser(
+    filter_parser = subparsers.add_parser(
+        "filter-2026",
+        help="Keep 2026 postings for Southern California or the whole US",
+    )
+    _add_region_argument(filter_parser)
+
+    socal_parser = subparsers.add_parser(
         "filter-socal-2026",
         help="Keep 2026 Southern California postings from the Built In snapshot",
     )
-    subparsers.add_parser(
+
+    eligible_parser = subparsers.add_parser(
         "build-eligible",
         help="Extract requirements and keep CS jobs that match the candidate profile",
     )
+    _add_region_argument(eligible_parser)
 
     args = parser.parse_args()
     if args.command == "download":
@@ -31,16 +49,17 @@ def main() -> None:
         print(f"Saved {path}")
         return
 
-    if args.command == "filter-socal-2026":
-        output, titles_output, filtered = build_socal_2026_slice()
-        print(f"Wrote {len(filtered):,} postings to {output}")
+    if args.command in {"filter-2026", "filter-socal-2026"}:
+        region = "socal" if args.command == "filter-socal-2026" else args.region
+        output, titles_output, filtered = build_region_slice(region)
+        print(f"Wrote {len(filtered):,} {region} postings to {output}")
         print(f"Wrote title counts to {titles_output}")
         print("Top titles:")
         print(title_counts(filtered).head(20).to_string(index=False))
         return
 
-    jobs_path, groups_path, eligible, summary = build_eligible_dataset()
-    print(f"Wrote {len(eligible):,} eligible jobs to {jobs_path}")
+    jobs_path, groups_path, eligible, summary = build_eligible_dataset(region=args.region)
+    print(f"Wrote {len(eligible):,} eligible {args.region} jobs to {jobs_path}")
     print(f"Wrote {len(summary):,} skill groups to {groups_path}")
     if not summary.empty:
         print("Top skill groups:")

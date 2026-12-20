@@ -8,8 +8,11 @@ import pandas as pd
 
 from jobskills.config import (
     DATA_PROCESSED_DIR,
+    DEFAULT_BUILD_REGION,
     ELIGIBLE_JOBS_FILENAME,
+    ELIGIBLE_JOBS_US_FILENAME,
     SKILL_GROUPS_FILENAME,
+    SKILL_GROUPS_US_FILENAME,
 )
 from jobskills.eligibility import eligibility_reason
 from jobskills.extract import (
@@ -19,17 +22,21 @@ from jobskills.extract import (
     looks_entry_level,
     skills_to_text,
 )
-from jobskills.filter_postings import socal_2026_path
+from jobskills.filter_postings import normalize_region, region_slice_path
 from jobskills.group import assign_skill_groups, skill_group_summary
 from jobskills.roles import is_cs_tech_role
 
 
-def eligible_jobs_path() -> Path:
-    return DATA_PROCESSED_DIR / ELIGIBLE_JOBS_FILENAME
+def eligible_jobs_path(region: str = DEFAULT_BUILD_REGION) -> Path:
+    region = normalize_region(region)
+    filename = ELIGIBLE_JOBS_FILENAME if region == "socal" else ELIGIBLE_JOBS_US_FILENAME
+    return DATA_PROCESSED_DIR / filename
 
 
-def skill_groups_path() -> Path:
-    return DATA_PROCESSED_DIR / SKILL_GROUPS_FILENAME
+def skill_groups_path(region: str = DEFAULT_BUILD_REGION) -> Path:
+    region = normalize_region(region)
+    filename = SKILL_GROUPS_FILENAME if region == "socal" else SKILL_GROUPS_US_FILENAME
+    return DATA_PROCESSED_DIR / filename
 
 
 def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
@@ -52,21 +59,27 @@ def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
     return annotated
 
 
-def build_eligible_dataset(source: Path | None = None) -> tuple[Path, Path, pd.DataFrame, pd.DataFrame]:
-    input_path = source or socal_2026_path()
+def build_eligible_dataset(
+    source: Path | None = None,
+    region: str = DEFAULT_BUILD_REGION,
+) -> tuple[Path, Path, pd.DataFrame, pd.DataFrame]:
+    region = normalize_region(region)
+    input_path = source or region_slice_path(region)
     if not input_path.exists():
         raise FileNotFoundError(
-            f"Missing {input_path}. Run `python -m jobskills filter-socal-2026` first."
+            f"Missing {input_path}. Run `python -m jobskills filter-2026 --region {region}` first."
         )
 
     DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    annotated = annotate_postings(pd.read_parquet(input_path))
+    postings = pd.read_parquet(input_path)
+    cs_postings = postings[postings["title"].map(is_cs_tech_role)].copy()
+    annotated = annotate_postings(cs_postings)
     eligible = annotated[annotated["eligibility_reason"].notna()].copy()
     eligible = assign_skill_groups(eligible)
     summary = skill_group_summary(eligible)
 
-    jobs_path = eligible_jobs_path()
-    groups_path = skill_groups_path()
+    jobs_path = eligible_jobs_path(region)
+    groups_path = skill_groups_path(region)
     eligible.to_parquet(jobs_path, index=False)
     summary.to_csv(groups_path, index=False)
     return jobs_path, groups_path, eligible, summary
