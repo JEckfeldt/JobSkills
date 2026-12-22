@@ -151,7 +151,17 @@ Job postings can include personal or company-sensitive details. This project sho
 
 The Built In snapshot can be filtered to 2026 Southern California or United States postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups still use hard skills only, and each build also writes hard-skill and soft-skill rankings.
 
-Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md).
+Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md). The US skill rankings for resume work are in [`documentation/resume-skill-brief.md`](documentation/resume-skill-brief.md).
+
+To recreate the local datasets after cloning:
+
+```bash
+python -m jobskills download
+python -m jobskills filter-2026 --region socal
+python -m jobskills build-eligible --region socal
+python -m jobskills filter-2026 --region us
+python -m jobskills build-eligible --region us
+```
 
 ## Open decisions
 

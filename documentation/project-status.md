@@ -22,6 +22,7 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Eligible CS job datasets | Done locally for SoCal and the US |
 | Skill groups and unifying titles | Done locally for SoCal and the US, using hard skills |
 | Hard-skill and soft-skill rankings | Done locally for SoCal and the US |
+| Resume skill brief | In place at `documentation/resume-skill-brief.md` |
 
 ## Candidate profile used for this pass
 
@@ -77,3 +78,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [005-eligible-cs-skill-groups](commits/005-eligible-cs-skill-groups/notes.md) | `7270895` | Extracted requirements, kept eligible CS jobs, and grouped them by skills |
 | [006-us-region-skill-groups](commits/006-us-region-skill-groups/notes.md) | `0a906ed` | Added a US location option and grouped eligible CS jobs nationwide |
 | [007-tools-soft-skills-rankings](commits/007-tools-soft-skills-rankings/notes.md) | `e9ab833` | Added common tools, a soft-skill column, and skill rankings |
+| [008-resume-skill-brief](commits/008-resume-skill-brief/notes.md) | pending | Added the US resume skill brief and clone/rebuild notes |
