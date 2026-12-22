@@ -4,7 +4,7 @@ JobSkills is a Python and data science project that builds a cleaned dataset of 
 
 ## Current state
 
-Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by shared skills. Location is selected with `--region socal` or `--region us`.
+Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has hard-skill and soft-skill rankings. Location is selected with `--region socal` or `--region us`.
 
 | Area | Status |
 | --- | --- |
@@ -18,9 +18,10 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Built In dataset download | Done locally in `data/raw/builtin_jobs.parquet` |
 | 2026 Southern California filter | Done locally in `data/interim/socal_2026_builtin.parquet` |
 | 2026 United States filter | Done locally in `data/interim/us_2026_builtin.parquet` |
-| Skill, experience, and degree extraction | First pass complete |
+| Skill, experience, and degree extraction | Focused tools and core soft skills included |
 | Eligible CS job datasets | Done locally for SoCal and the US |
-| Skill groups and unifying titles | Done locally for SoCal and the US |
+| Skill groups and unifying titles | Done locally for SoCal and the US, using hard skills |
+| Hard-skill and soft-skill rankings | Done locally for SoCal and the US |
 
 ## Candidate profile used for this pass
 
@@ -38,8 +39,9 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | 2026 postings | 10,442 | 188,109 |
 | CS-titled postings checked | 970 | 20,608 |
 | Eligible CS jobs kept | 195 | 4,132 |
-| Skill groups | 59 | 347 |
-| Jobs with no extracted skills | 35 | 986 |
+| Skill groups | 75 | 459 |
+| Jobs with no extracted hard skills | 12 | 548 |
+| Jobs with no extracted soft skills | 10 | 427 |
 
 The raw, interim, and processed data files stay local and are ignored by git.
 
@@ -49,15 +51,16 @@ The raw, interim, and processed data files stay local and are ignored by git.
 - Use postings from 2025 or 2026 only; the first slice keeps 2026 rows
 - First location slice: Southern California, San Diego through Los Angeles
 - Location can also be set to the whole United States with `--region us`
-- Group jobs by skills and years of experience, then assign unifying titles
+- Group jobs by hard skills and years of experience, then assign unifying titles
+- Keep soft skills in a separate column from hard skills
 - Keep only jobs that fit the current candidate profile
 - Primary source: Stapply Built In snapshot
 - Environment: Python 3.12, `venv`, and pip with `requirements.txt`
 
 ## Next steps
 
-1. Review the Southern California and US eligible jobs and skill groups
-2. Expand the skill dictionary if important skills are missing
+1. Review the Southern California and US rankings, eligible jobs, and skill groups
+2. Expand the skill dictionary further if important tools are still missing
 3. Tighten clustering so similar groups merge more cleanly
 4. Add more city or state regions if a narrower slice than the whole US is useful
 
@@ -73,3 +76,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [004-socal-2026-filter](commits/004-socal-2026-filter/notes.md) | `5c9c99c` | Downloaded Built In and filtered 2026 Southern California postings |
 | [005-eligible-cs-skill-groups](commits/005-eligible-cs-skill-groups/notes.md) | `7270895` | Extracted requirements, kept eligible CS jobs, and grouped them by skills |
 | [006-us-region-skill-groups](commits/006-us-region-skill-groups/notes.md) | `0a906ed` | Added a US location option and grouped eligible CS jobs nationwide |
+| [007-tools-soft-skills-rankings](commits/007-tools-soft-skills-rankings/notes.md) | pending | Added common tools, a soft-skill column, and skill rankings |

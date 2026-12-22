@@ -67,6 +67,22 @@ def assign_skill_groups(df: pd.DataFrame, threshold: float = 0.4) -> pd.DataFram
     return grouped
 
 
+def skill_rankings(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    counts: Counter[str] = Counter()
+    for value in df.get(column, pd.Series(dtype=str)):
+        counts.update(_skill_set(value))
+    total = int(len(df))
+    rows = [
+        {
+            "skill": skill,
+            "postings": int(count),
+            "share": 0.0 if total == 0 else round(count / total, 4),
+        }
+        for skill, count in counts.most_common()
+    ]
+    return pd.DataFrame(rows, columns=["skill", "postings", "share"])
+
+
 def skill_group_summary(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for group_id, group_df in df.groupby("skill_group_id"):

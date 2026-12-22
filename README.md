@@ -149,7 +149,7 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The Built In snapshot can be filtered to 2026 Southern California or United States postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs are grouped by shared skills, and each group gets a unifying title built from those skills.
+The Built In snapshot can be filtered to 2026 Southern California or United States postings, then reduced to CS roles that match the current candidate profile: bachelor's with 2 years or less, master's with little or no experience, or entry-level postings with unstated requirements. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups still use hard skills only, and each build also writes hard-skill and soft-skill rankings.
 
 Current progress and commit notes live in [`documentation/project-status.md`](documentation/project-status.md).
 
@@ -157,6 +157,6 @@ Current progress and commit notes live in [`documentation/project-status.md`](do
 
 These can be refined after reviewing the first eligible-job groups:
 
-- Whether the skill dictionary should grow beyond the first common CS skills
+- Whether the skill dictionary should grow beyond the current focused tool list
 - Whether groups with no extracted skills need a second parsing pass
 - How tightly skill clusters should merge similar jobs

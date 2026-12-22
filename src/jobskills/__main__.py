@@ -58,9 +58,26 @@ def main() -> None:
         print(title_counts(filtered).head(20).to_string(index=False))
         return
 
-    jobs_path, groups_path, eligible, summary = build_eligible_dataset(region=args.region)
+    (
+        jobs_path,
+        groups_path,
+        hard_path,
+        soft_path,
+        eligible,
+        summary,
+        hard_rankings,
+        soft_rankings,
+    ) = build_eligible_dataset(region=args.region)
     print(f"Wrote {len(eligible):,} eligible {args.region} jobs to {jobs_path}")
     print(f"Wrote {len(summary):,} skill groups to {groups_path}")
+    print(f"Wrote hard-skill rankings to {hard_path}")
+    print(f"Wrote soft-skill rankings to {soft_path}")
+    if not hard_rankings.empty:
+        print("Top hard skills:")
+        print(hard_rankings.head(10).to_string(index=False))
+    if not soft_rankings.empty:
+        print("Top soft skills:")
+        print(soft_rankings.head(10).to_string(index=False))
     if not summary.empty:
         print("Top skill groups:")
         print(summary.head(15).to_string(index=False))

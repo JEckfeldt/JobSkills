@@ -11,19 +11,24 @@ from jobskills.config import (
     DEFAULT_BUILD_REGION,
     ELIGIBLE_JOBS_FILENAME,
     ELIGIBLE_JOBS_US_FILENAME,
+    HARD_SKILL_RANKINGS_FILENAME,
+    HARD_SKILL_RANKINGS_US_FILENAME,
     SKILL_GROUPS_FILENAME,
     SKILL_GROUPS_US_FILENAME,
+    SOFT_SKILL_RANKINGS_FILENAME,
+    SOFT_SKILL_RANKINGS_US_FILENAME,
 )
 from jobskills.eligibility import eligibility_reason
 from jobskills.extract import (
     extract_degrees,
     extract_min_years,
     extract_skills,
+    extract_soft_skills,
     looks_entry_level,
     skills_to_text,
 )
 from jobskills.filter_postings import normalize_region, region_slice_path
-from jobskills.group import assign_skill_groups, skill_group_summary
+from jobskills.group import assign_skill_groups, skill_group_summary, skill_rankings
 from jobskills.roles import is_cs_tech_role
 
 
@@ -36,6 +41,18 @@ def eligible_jobs_path(region: str = DEFAULT_BUILD_REGION) -> Path:
 def skill_groups_path(region: str = DEFAULT_BUILD_REGION) -> Path:
     region = normalize_region(region)
     filename = SKILL_GROUPS_FILENAME if region == "socal" else SKILL_GROUPS_US_FILENAME
+    return DATA_PROCESSED_DIR / filename
+
+
+def hard_skill_rankings_path(region: str = DEFAULT_BUILD_REGION) -> Path:
+    region = normalize_region(region)
+    filename = HARD_SKILL_RANKINGS_FILENAME if region == "socal" else HARD_SKILL_RANKINGS_US_FILENAME
+    return DATA_PROCESSED_DIR / filename
+
+
+def soft_skill_rankings_path(region: str = DEFAULT_BUILD_REGION) -> Path:
+    region = normalize_region(region)
+    filename = SOFT_SKILL_RANKINGS_FILENAME if region == "socal" else SOFT_SKILL_RANKINGS_US_FILENAME
     return DATA_PROCESSED_DIR / filename
 
 
@@ -52,6 +69,9 @@ def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
         for title, description in zip(annotated["title"], annotated["description"], strict=False)
     ]
     annotated["skills"] = annotated["description"].map(lambda text: skills_to_text(extract_skills(text)))
+    annotated["soft_skills"] = annotated["description"].map(
+        lambda text: skills_to_text(extract_soft_skills(text))
+    )
     annotated["eligibility_reason"] = [
         eligibility_reason(title, description)
         for title, description in zip(annotated["title"], annotated["description"], strict=False)
@@ -62,7 +82,7 @@ def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
 def build_eligible_dataset(
     source: Path | None = None,
     region: str = DEFAULT_BUILD_REGION,
-) -> tuple[Path, Path, pd.DataFrame, pd.DataFrame]:
+) -> tuple[Path, Path, Path, Path, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     region = normalize_region(region)
     input_path = source or region_slice_path(region)
     if not input_path.exists():
@@ -77,9 +97,15 @@ def build_eligible_dataset(
     eligible = annotated[annotated["eligibility_reason"].notna()].copy()
     eligible = assign_skill_groups(eligible)
     summary = skill_group_summary(eligible)
+    hard_rankings = skill_rankings(eligible, "skills")
+    soft_rankings = skill_rankings(eligible, "soft_skills")
 
     jobs_path = eligible_jobs_path(region)
     groups_path = skill_groups_path(region)
+    hard_path = hard_skill_rankings_path(region)
+    soft_path = soft_skill_rankings_path(region)
     eligible.to_parquet(jobs_path, index=False)
     summary.to_csv(groups_path, index=False)
-    return jobs_path, groups_path, eligible, summary
+    hard_rankings.to_csv(hard_path, index=False)
+    soft_rankings.to_csv(soft_path, index=False)
+    return jobs_path, groups_path, hard_path, soft_path, eligible, summary, hard_rankings, soft_rankings

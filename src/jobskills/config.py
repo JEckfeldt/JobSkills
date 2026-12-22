@@ -18,6 +18,10 @@ ELIGIBLE_JOBS_FILENAME = "eligible_cs_jobs.parquet"
 SKILL_GROUPS_FILENAME = "skill_groups.csv"
 ELIGIBLE_JOBS_US_FILENAME = "eligible_cs_jobs_us.parquet"
 SKILL_GROUPS_US_FILENAME = "skill_groups_us.csv"
+HARD_SKILL_RANKINGS_FILENAME = "hard_skill_rankings.csv"
+SOFT_SKILL_RANKINGS_FILENAME = "soft_skill_rankings.csv"
+HARD_SKILL_RANKINGS_US_FILENAME = "hard_skill_rankings_us.csv"
+SOFT_SKILL_RANKINGS_US_FILENAME = "soft_skill_rankings_us.csv"
 SUPPORTED_REGIONS = ("socal", "us")
 DEFAULT_BUILD_REGION = "socal"
 

@@ -52,8 +52,43 @@ SKILL_ALIASES: dict[str, tuple[str, ...]] = {
     "kafka": ("kafka",),
     "graphql": ("graphql",),
     "rest": ("rest api", "restful"),
+    "api": ("api", "apis", "application programming interface"),
+    "excel": ("excel", "microsoft excel"),
+    "jira": ("jira",),
+    "windows": ("windows",),
+    "powershell": ("powershell",),
+    "etl": ("etl",),
+    "snowflake": ("snowflake",),
+    "llm": ("llm", "llms", "large language model", "large language models"),
     "agile": ("agile",),
     "scrum": ("scrum",),
+}
+
+SOFT_SKILL_ALIASES: dict[str, tuple[str, ...]] = {
+    "communication": (
+        "communication",
+        "communicate",
+        "written and verbal",
+        "verbal and written",
+        "written communication",
+        "verbal communication",
+    ),
+    "collaboration": (
+        "collaboration",
+        "collaborate",
+        "collaborative",
+        "teamwork",
+        "team player",
+        "work with others",
+    ),
+    "problem-solving": ("problem-solving", "problem solving", "solve problems"),
+    "analytical thinking": ("analytical thinking", "analytical skills", "analytical"),
+    "attention to detail": (
+        "attention to detail",
+        "detail-oriented",
+        "detail oriented",
+    ),
+    "documentation": ("documentation", "documenting", "write documentation"),
 }
 
 _YEARS = re.compile(
@@ -128,15 +163,27 @@ _SKILL_PATTERNS = {
     skill: tuple(_alias_pattern(alias) for alias in aliases)
     for skill, aliases in SKILL_ALIASES.items()
 }
+_SOFT_SKILL_PATTERNS = {
+    skill: tuple(_alias_pattern(alias) for alias in aliases)
+    for skill, aliases in SOFT_SKILL_ALIASES.items()
+}
 
 
-def extract_skills(text: str | None) -> list[str]:
+def _extract_from_patterns(text: str | None, patterns_by_skill: dict[str, tuple[re.Pattern[str], ...]]) -> list[str]:
     cleaned = _normalize_text(text).lower()
     found: list[str] = []
-    for skill, patterns in _SKILL_PATTERNS.items():
+    for skill, patterns in patterns_by_skill.items():
         if any(pattern.search(cleaned) for pattern in patterns):
             found.append(skill)
     return found
+
+
+def extract_skills(text: str | None) -> list[str]:
+    return _extract_from_patterns(text, _SKILL_PATTERNS)
+
+
+def extract_soft_skills(text: str | None) -> list[str]:
+    return _extract_from_patterns(text, _SOFT_SKILL_PATTERNS)
 
 
 def skills_to_text(skills: Iterable[str]) -> str:

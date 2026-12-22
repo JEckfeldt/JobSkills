@@ -1,5 +1,6 @@
 from jobskills.eligibility import eligibility_reason, is_eligible_job
-from jobskills.extract import extract_degrees, extract_min_years, extract_skills
+from jobskills.extract import extract_degrees, extract_min_years, extract_skills, extract_soft_skills
+from jobskills.group import skill_rankings
 from jobskills.group import assign_skill_groups, unifying_title
 from jobskills.roles import is_cs_tech_role
 import pandas as pd
@@ -20,6 +21,25 @@ def test_extract_degrees_and_skills() -> None:
     assert degrees["bachelor"] is True
     assert extract_skills(text) == ["javascript", "aws", "ci/cd"]
     assert "java" not in extract_skills(text)
+
+
+def test_extract_focused_tools_and_soft_skills() -> None:
+    text = (
+        "Build REST APIs and work in Excel and Jira on Windows. "
+        "Need strong communication, collaboration, and attention to detail."
+    )
+    skills = extract_skills(text)
+    assert "api" in skills
+    assert "excel" in skills
+    assert "jira" in skills
+    assert "windows" in skills
+    assert "rest" in skills
+    assert extract_skills("This is an excellent opportunity for the rest of the team.") == []
+    assert extract_soft_skills(text) == [
+        "communication",
+        "collaboration",
+        "attention to detail",
+    ]
 
 
 def test_cs_role_filter() -> None:
@@ -65,3 +85,6 @@ def test_skill_groups_unify_similar_jobs() -> None:
     grouped = assign_skill_groups(df, threshold=0.4)
     assert grouped["skill_group_id"].nunique() == 1
     assert unifying_title(["javascript", "ci/cd", "react"]) == "javascript + ci/cd + react"
+    rankings = skill_rankings(df, "skills")
+    assert set(rankings["skill"][:2]) == {"javascript", "ci/cd"}
+    assert list(rankings["postings"][:2]) == [2, 2]
