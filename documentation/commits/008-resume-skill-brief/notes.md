@@ -1,5 +1,6 @@
 # 008 — Resume skill brief
 
+- **Commit:** `b19866f`
 - **Date:** 2026-12-21
 - **Message:** Add the US resume skill brief and clone rebuild notes
 
