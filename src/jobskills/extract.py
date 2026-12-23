@@ -66,6 +66,34 @@ SKILL_ALIASES: dict[str, tuple[str, ...]] = {
     "scrum": ("scrum",),
 }
 
+# Named products, platforms, and workplace tools. Everything else in
+# SKILL_ALIASES is treated as a hard skill: languages, methods, and frameworks.
+TOOL_SKILLS = frozenset(
+    {
+        "aws",
+        "azure",
+        "gcp",
+        "docker",
+        "kubernetes",
+        "jenkins",
+        "github actions",
+        "terraform",
+        "git",
+        "tableau",
+        "power bi",
+        "mongodb",
+        "postgresql",
+        "mysql",
+        "redis",
+        "kafka",
+        "excel",
+        "jira",
+        "windows",
+        "powershell",
+        "snowflake",
+    }
+)
+
 SOFT_SKILL_ALIASES: dict[str, tuple[str, ...]] = {
     "communication": (
         "communication",
@@ -183,6 +211,11 @@ def _extract_from_patterns(text: str | None, patterns_by_skill: dict[str, tuple[
 def extract_skills(text: str | None) -> list[str]:
     """Return hard skills and tools found in the posting text."""
     return _extract_from_patterns(text, _SKILL_PATTERNS)
+
+
+def skill_category(skill: str) -> str:
+    """Return `tool` for named products and `hard_skill` for everything else."""
+    return "tool" if skill in TOOL_SKILLS else "hard_skill"
 
 
 def extract_soft_skills(text: str | None) -> list[str]:

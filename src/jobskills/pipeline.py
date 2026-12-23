@@ -1,4 +1,4 @@
-"""Build the eligible CS job dataset, skill groups, and skill rankings."""
+"""Build the eligible CS job dataset, skill groups, pandas rankings, and SQL rankings."""
 
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ from jobskills.extract import (
 from jobskills.filter_postings import normalize_region, region_slice_path
 from jobskills.group import assign_skill_groups, skill_group_summary, skill_rankings
 from jobskills.roles import is_cs_tech_role
+from jobskills.sql_rankings import SqlRankingResult, write_sql_rankings
 
 
 def eligible_jobs_path(region: str = DEFAULT_BUILD_REGION) -> Path:
@@ -69,6 +70,7 @@ class EligibleBuildResult:
     summary: pd.DataFrame
     hard_rankings: pd.DataFrame
     soft_rankings: pd.DataFrame
+    sql_rankings: SqlRankingResult
 
 
 def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
@@ -126,6 +128,7 @@ def build_eligible_dataset(
     summary.to_csv(groups_path, index=False)
     hard_rankings.to_csv(hard_path, index=False)
     soft_rankings.to_csv(soft_path, index=False)
+    sql_rankings = write_sql_rankings(eligible, region=region)
     return EligibleBuildResult(
         jobs_path=jobs_path,
         groups_path=groups_path,
@@ -135,4 +138,5 @@ def build_eligible_dataset(
         summary=summary,
         hard_rankings=hard_rankings,
         soft_rankings=soft_rankings,
+        sql_rankings=sql_rankings,
     )

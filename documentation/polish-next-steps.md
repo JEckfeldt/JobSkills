@@ -18,10 +18,7 @@ Done. The README now includes the US ranking highlights, dataset counts, and reb
 
 ## Step 2. Add SQL rankings
 
-- Load the eligible US jobs into SQLite or DuckDB
-- Write SQL queries for the most common hard skills, tools, and soft skills
-- Save the query results next to the current CSV rankings
-- This makes SQL a real project skill
+Done. Eligible jobs load into SQLite, and the queries in `sql/` write hard-skill, tool, and soft-skill rankings next to the pandas CSV rankings. Rebuild with `python -m jobskills rank-sql --region us`.
 
 ## Step 3. Add GitHub Actions tests
 

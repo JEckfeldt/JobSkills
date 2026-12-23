@@ -6,7 +6,7 @@ See [documentation/README.md](README.md) for the other notes in this folder.
 
 ## Current state
 
-Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has hard-skill and soft-skill rankings. Location is selected with `--region socal` or `--region us`.
+Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has pandas rankings plus SQL rankings from a local SQLite database. Location is selected with `--region socal` or `--region us`.
 
 | Area | Status |
 | --- | --- |
@@ -24,6 +24,7 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Eligible CS job datasets | Done locally for SoCal and the US |
 | Skill groups and unifying titles | Done locally for SoCal and the US, using hard skills |
 | Hard-skill and soft-skill rankings | Done locally for SoCal and the US |
+| SQLite database and SQL skill rankings | Done locally for SoCal and the US |
 | Resume skill brief | In place at `documentation/resume-skill-brief.md` |
 | README ranking highlights | In place |
 
@@ -65,11 +66,10 @@ The raw, interim, and processed data files stay local and are ignored by git.
 
 The portfolio polish order is in [polish-next-steps.md](polish-next-steps.md).
 
-1. Add SQL rankings
-2. Add GitHub Actions tests
-3. Add a small read-only API
-4. Add one notebook or chart page
-5. Optional LLM pass for jobs with no extracted skills
+1. Add GitHub Actions tests
+2. Add a small read-only API
+3. Add one notebook or chart page
+4. Optional LLM pass for jobs with no extracted skills
 
 ## Commit log
 
@@ -87,3 +87,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [008-resume-skill-brief](commits/008-resume-skill-brief/notes.md) | `b19866f` | Added the US resume skill brief and clone/rebuild notes |
 | [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | `39f645b` | Cleaned up names and docs, and listed the next polish steps |
 | [010-readme-ranking-highlights](commits/010-readme-ranking-highlights/notes.md) | `8d742d1` | Added US ranking highlights to the README |
+| [011-sql-rankings](commits/011-sql-rankings/notes.md) | pending | Added SQL rankings from a local SQLite database |

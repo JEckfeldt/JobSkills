@@ -19,18 +19,20 @@ The cleaned dataset can answer questions such as:
 4. **Keep** CS jobs that match the candidate profile.
 5. **Group** eligible jobs by shared hard skills and assign a unifying title.
 6. **Export** eligible jobs, skill groups, and skill rankings.
+7. **Rank** hard skills, tools, and soft skills with SQL queries against a local SQLite database.
 
 ## Pipeline
 
 ```text
-Built In snapshot  ->  2026 region slice  ->  eligible CS jobs  ->  skill groups and rankings
+Built In snapshot  ->  2026 region slice  ->  eligible CS jobs  ->  skill groups and rankings  ->  SQL rankings
 ```
 
 | Stage | Command | Output |
 | --- | --- | --- |
 | Collection | `python -m jobskills download` | `data/raw/builtin_jobs.parquet` |
 | Cleaning | `python -m jobskills filter-2026 --region socal\|us` | `data/interim/*_2026_builtin.parquet` |
-| Extraction and eligibility | `python -m jobskills build-eligible --region socal\|us` | eligible jobs, skill groups, and rankings in `data/processed/` |
+| Extraction and eligibility | `python -m jobskills build-eligible --region socal\|us` | eligible jobs, skill groups, pandas rankings, SQLite database, and SQL rankings in `data/processed/` |
+| SQL rankings | `python -m jobskills rank-sql --region socal\|us` | `data/processed/jobskills*.sqlite` and `sql_*_rankings*.csv` |
 
 ## Current scope
 
@@ -112,6 +114,7 @@ Download with `python -m jobskills download`. No Kaggle login is required. The f
 - **Python 3.12+**
 - **venv + pip** with `requirements.txt`
 - **pandas** / **NumPy** for tabular data work
+- **SQLite** and SQL queries in `sql/` for skill rankings
 - **pytest** for unit tests
 
 ## Repository layout
@@ -121,7 +124,7 @@ JobSkills/
 ├── data/
 │   ├── raw/            # downloaded source files, kept out of git
 │   ├── interim/        # 2026 region slices
-│   ├── processed/      # eligible jobs, groups, and rankings
+│   ├── processed/      # eligible jobs, groups, rankings, and SQLite databases
 │   └── external/       # supporting lookup files
 ├── documentation/
 │   ├── README.md
@@ -130,7 +133,8 @@ JobSkills/
 │   ├── polish-next-steps.md
 │   └── commits/        # one folder per commit, with notes on what was added
 ├── notebooks/          # exploratory analysis
-├── src/jobskills/      # collection, filtering, extraction, and grouping code
+├── sql/                # SQLite schema and skill-ranking queries
+├── src/jobskills/      # collection, filtering, extraction, grouping, and SQL ranking code
 ├── tests/              # unit tests
 ├── .env.example
 ├── .gitignore
@@ -171,7 +175,12 @@ python -m jobskills filter-2026 --region us
 python -m jobskills build-eligible --region us
 ```
 
-`python -m jobskills filter-socal-2026` is an alias for the Southern California filter.
+`python -m jobskills filter-socal-2026` is an alias for the Southern California filter. `build-eligible` also writes the SQLite database and SQL rankings. To rebuild only the SQL rankings from an existing eligible-job file:
+
+```bash
+python -m jobskills rank-sql --region socal
+python -m jobskills rank-sql --region us
+```
 
 6. Run tests:
 
@@ -191,7 +200,7 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The Built In pipeline is working for Southern California and the United States. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build also writes hard-skill and soft-skill rankings.
+The Built In pipeline is working for Southern California and the United States. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build writes pandas rankings, a SQLite database, and SQL rankings for hard skills, tools, and soft skills.
 
 To recreate the local files after cloning, run the setup commands above. The ranking highlights stay in this README even when the data files are absent.
 

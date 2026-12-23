@@ -171,5 +171,8 @@ The rankings were produced locally from:
 - `data/processed/eligible_cs_jobs_us.parquet`
 - `data/processed/hard_skill_rankings_us.csv`
 - `data/processed/soft_skill_rankings_us.csv`
+- `data/processed/sql_hard_skill_rankings_us.csv`
+- `data/processed/sql_tool_rankings_us.csv`
+- `data/processed/sql_soft_skill_rankings_us.csv`
 
 Those data files stay local and are not required for the resume agent if this brief is provided.

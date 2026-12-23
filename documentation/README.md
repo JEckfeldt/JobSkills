@@ -9,4 +9,4 @@ This folder holds the project notes that are meant to be read alongside the code
 | [polish-next-steps.md](polish-next-steps.md) | Highest-value steps to make the project portfolio-ready |
 | [commits/](commits/) | One folder per commit, with notes on what that commit added |
 
-The raw, interim, and processed job files stay in `data/` and are ignored by git. Recreate them with the commands in the repository [README](../README.md).
+The SQLite schema and ranking queries live in [`sql/`](../sql/). The raw, interim, and processed job files stay in `data/` and are ignored by git. Recreate them with the commands in the repository [README](../README.md).
