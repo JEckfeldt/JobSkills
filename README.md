@@ -134,6 +134,7 @@ JobSkills/
 │   ├── README.md
 │   ├── project-status.md
 │   ├── resume-skill-brief.md
+│   ├── resume-project-brief.md
 │   ├── polish-next-steps.md
 │   └── commits/        # one folder per commit, with notes on what was added
 ├── notebooks/          # US skill-ranking charts
@@ -226,7 +227,7 @@ The Built In pipeline is working for Southern California and the United States. 
 
 To recreate the local files after cloning, run the setup commands above. The ranking highlights stay in this README even when the data files are absent.
 
-Current progress lives in [`documentation/project-status.md`](documentation/project-status.md). The US rankings for resume work are in [`documentation/resume-skill-brief.md`](documentation/resume-skill-brief.md). The next portfolio steps are in [`documentation/polish-next-steps.md`](documentation/polish-next-steps.md). Documentation files are listed in [`documentation/README.md`](documentation/README.md).
+Current progress lives in [`documentation/project-status.md`](documentation/project-status.md). The US rankings for resume work are in [`documentation/resume-skill-brief.md`](documentation/resume-skill-brief.md). The JobSkills project brief for a resume agent is in [`documentation/resume-project-brief.md`](documentation/resume-project-brief.md). The next portfolio steps are in [`documentation/polish-next-steps.md`](documentation/polish-next-steps.md). Documentation files are listed in [`documentation/README.md`](documentation/README.md).
 
 ## Open decisions
 

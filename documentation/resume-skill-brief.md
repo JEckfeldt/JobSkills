@@ -4,6 +4,8 @@ Use this document as the job-market input for a resume rewrite. It reports which
 
 This is demand data, not a claim that the candidate already has every listed skill. Only put a skill on the resume if the candidate can honestly support it with coursework, projects, internships, or work experience.
 
+For JobSkills project evidence, including the skills this repo actually used, see [`resume-project-brief.md`](resume-project-brief.md).
+
 ## Instructions for the resume agent
 
 1. Read the candidate's current resume, projects, and experience first.

@@ -29,6 +29,7 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Read-only rankings API | In place |
 | US skill-ranking notebook | In place at `notebooks/us_skill_rankings.ipynb` |
 | Resume skill brief | In place at `documentation/resume-skill-brief.md` |
+| Resume project brief | In place at `documentation/resume-project-brief.md` |
 | README ranking highlights | In place |
 
 ## Candidate profile used for this pass
@@ -89,3 +90,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [010-readme-ranking-highlights](commits/010-readme-ranking-highlights/notes.md) | `8d742d1` | Added US ranking highlights to the README |
 | [011-sql-rankings](commits/011-sql-rankings/notes.md) | `8d37f77` | Added SQL rankings from a local SQLite database |
 | [012-ci-api-notebook](commits/012-ci-api-notebook/notes.md) | `9e8ac52` | Added GitHub Actions, a read-only API, and a US ranking notebook |
+| [013-resume-project-brief](commits/013-resume-project-brief/notes.md) | pending | Added a JobSkills project brief for the resume agent |
