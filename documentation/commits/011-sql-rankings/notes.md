@@ -1,5 +1,6 @@
 # 011 — SQL rankings
 
+- **Commit:** `8d37f77`
 - **Date:** 2026-12-22
 - **Message:** Add SQL rankings from a local SQLite database
 
