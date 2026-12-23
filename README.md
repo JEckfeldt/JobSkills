@@ -41,6 +41,58 @@ Built In snapshot  ->  2026 region slice  ->  eligible CS jobs  ->  skill groups
 - **Candidate profile:** bachelor's with 2 years or less, master's with little or no experience, or entry-level postings when requirements are unstated
 - **Grouping:** shared hard skills, not a preset title taxonomy
 
+## Results
+
+These counts come from the local Built In run. The data files stay out of git, but the findings are recorded here so the project can be understood after cloning.
+
+| Measure | Southern California | United States |
+| --- | --- | --- |
+| 2026 postings | 10,442 | 188,109 |
+| CS-titled postings checked | 970 | 20,608 |
+| Eligible CS jobs kept | 195 | 4,132 |
+| Skill groups | 75 | 459 |
+
+US eligible jobs are dated 2026-02-19 through 2026-12-17. Share is the percent of the 4,132 eligible US jobs that mention the item. A job can mention more than one skill.
+
+### US hard skills
+
+| Rank | Hard skill | Jobs | Share |
+| --- | --- | --- | --- |
+| 1 | Python | 1,812 | 43.9% |
+| 2 | SQL | 1,245 | 30.1% |
+| 3 | API | 1,087 | 26.3% |
+| 4 | CI/CD | 736 | 17.8% |
+| 5 | Agile | 713 | 17.3% |
+| 6 | JavaScript | 638 | 15.4% |
+| 7 | Java | 617 | 14.9% |
+| 8 | LLM | 561 | 13.6% |
+
+### US tools
+
+| Rank | Tool | Jobs | Share |
+| --- | --- | --- | --- |
+| 1 | Git | 943 | 22.8% |
+| 2 | AWS | 899 | 21.8% |
+| 3 | Azure | 716 | 17.3% |
+| 4 | Windows | 547 | 13.2% |
+| 5 | Excel | 474 | 11.5% |
+| 6 | Docker | 412 | 10.0% |
+| 7 | Kubernetes | 375 | 9.1% |
+| 8 | GCP | 367 | 8.9% |
+
+### US soft skills
+
+| Rank | Soft skill | Jobs | Share |
+| --- | --- | --- | --- |
+| 1 | Communication | 2,713 | 65.7% |
+| 2 | Collaboration | 2,556 | 61.9% |
+| 3 | Documentation | 1,614 | 39.1% |
+| 4 | Problem-solving | 1,399 | 33.9% |
+| 5 | Analytical thinking | 1,070 | 25.9% |
+| 6 | Attention to detail | 763 | 18.5% |
+
+Python, SQL, and APIs lead the technical side. Git and AWS lead the tools. Communication and collaboration appear in most postings. Full rankings and resume notes are in [`documentation/resume-skill-brief.md`](documentation/resume-skill-brief.md).
+
 ## Data source
 
 The current source is the [Stapply Built In snapshot](https://data.stapply.ai/sources), downloaded on 2026-12-17. Built In is a tech job board. The local file has 323,458 postings, almost all dated 2026, with descriptions on nearly every row.
@@ -139,7 +191,9 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build also writes hard-skill and soft-skill rankings.
+The Built In pipeline is working for Southern California and the United States. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build also writes hard-skill and soft-skill rankings.
+
+To recreate the local files after cloning, run the setup commands above. The ranking highlights stay in this README even when the data files are absent.
 
 Current progress lives in [`documentation/project-status.md`](documentation/project-status.md). The US rankings for resume work are in [`documentation/resume-skill-brief.md`](documentation/resume-skill-brief.md). The next portfolio steps are in [`documentation/polish-next-steps.md`](documentation/polish-next-steps.md). Documentation files are listed in [`documentation/README.md`](documentation/README.md).
 

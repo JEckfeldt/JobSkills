@@ -14,9 +14,7 @@ Do these in order. Stop after step 4 if the goal is a resume-ready project soon.
 
 ## Step 1. Finish the repo presentation
 
-- Keep the README accurate after each change
-- Put the US ranking highlights in the README so the project can be understood without running it
-- Keep data files out of git and document the rebuild commands
+Done. The README now includes the US ranking highlights, dataset counts, and rebuild commands. Data files stay out of git.
 
 ## Step 2. Add SQL rankings
 
