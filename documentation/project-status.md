@@ -85,4 +85,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [006-us-region-skill-groups](commits/006-us-region-skill-groups/notes.md) | `0a906ed` | Added a US location option and grouped eligible CS jobs nationwide |
 | [007-tools-soft-skills-rankings](commits/007-tools-soft-skills-rankings/notes.md) | `e9ab833` | Added common tools, a soft-skill column, and skill rankings |
 | [008-resume-skill-brief](commits/008-resume-skill-brief/notes.md) | `b19866f` | Added the US resume skill brief and clone/rebuild notes |
-| [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | pending | Cleaned up names and docs, and listed the next polish steps |
+| [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | `39f645b` | Cleaned up names and docs, and listed the next polish steps |

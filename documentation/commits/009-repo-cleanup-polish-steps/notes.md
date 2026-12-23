@@ -1,5 +1,6 @@
 # 009 — Repo cleanup and polish steps
 
+- **Commit:** `39f645b`
 - **Date:** 2026-12-22
 - **Message:** Clean up the repo docs and record the next polish steps
 
