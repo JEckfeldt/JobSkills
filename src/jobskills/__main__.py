@@ -32,9 +32,9 @@ def main() -> None:
     )
     _add_region_argument(filter_parser)
 
-    socal_parser = subparsers.add_parser(
+    subparsers.add_parser(
         "filter-socal-2026",
-        help="Keep 2026 Southern California postings from the Built In snapshot",
+        help="Alias for `filter-2026 --region socal`",
     )
 
     eligible_parser = subparsers.add_parser(
@@ -58,29 +58,20 @@ def main() -> None:
         print(title_counts(filtered).head(20).to_string(index=False))
         return
 
-    (
-        jobs_path,
-        groups_path,
-        hard_path,
-        soft_path,
-        eligible,
-        summary,
-        hard_rankings,
-        soft_rankings,
-    ) = build_eligible_dataset(region=args.region)
-    print(f"Wrote {len(eligible):,} eligible {args.region} jobs to {jobs_path}")
-    print(f"Wrote {len(summary):,} skill groups to {groups_path}")
-    print(f"Wrote hard-skill rankings to {hard_path}")
-    print(f"Wrote soft-skill rankings to {soft_path}")
-    if not hard_rankings.empty:
+    result = build_eligible_dataset(region=args.region)
+    print(f"Wrote {len(result.eligible):,} eligible {args.region} jobs to {result.jobs_path}")
+    print(f"Wrote {len(result.summary):,} skill groups to {result.groups_path}")
+    print(f"Wrote hard-skill rankings to {result.hard_rankings_path}")
+    print(f"Wrote soft-skill rankings to {result.soft_rankings_path}")
+    if not result.hard_rankings.empty:
         print("Top hard skills:")
-        print(hard_rankings.head(10).to_string(index=False))
-    if not soft_rankings.empty:
+        print(result.hard_rankings.head(10).to_string(index=False))
+    if not result.soft_rankings.empty:
         print("Top soft skills:")
-        print(soft_rankings.head(10).to_string(index=False))
-    if not summary.empty:
+        print(result.soft_rankings.head(10).to_string(index=False))
+    if not result.summary.empty:
         print("Top skill groups:")
-        print(summary.head(15).to_string(index=False))
+        print(result.summary.head(15).to_string(index=False))
 
 
 if __name__ == "__main__":

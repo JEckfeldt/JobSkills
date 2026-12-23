@@ -1,4 +1,4 @@
-"""Group eligible jobs by shared skills and assign unifying titles."""
+"""Group eligible jobs by shared hard skills and assign unifying titles."""
 
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ def unifying_title(skills: list[str]) -> str:
 
 
 def assign_skill_groups(df: pd.DataFrame, threshold: float = 0.4) -> pd.DataFrame:
+    """Cluster jobs by Jaccard overlap of hard skills. Soft skills are ignored."""
     grouped = df.copy()
     skill_sets = [_skill_set(value) for value in grouped.get("skills", pd.Series(dtype=str))]
     order = sorted(range(len(grouped)), key=lambda idx: len(skill_sets[idx]), reverse=True)
@@ -68,6 +69,7 @@ def assign_skill_groups(df: pd.DataFrame, threshold: float = 0.4) -> pd.DataFram
 
 
 def skill_rankings(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    """Count how often each skill in `column` appears across the job table."""
     counts: Counter[str] = Counter()
     for value in df.get(column, pd.Series(dtype=str)):
         counts.update(_skill_set(value))

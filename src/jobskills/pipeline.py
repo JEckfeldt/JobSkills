@@ -1,7 +1,8 @@
-"""Build the eligible CS job dataset and skill groups."""
+"""Build the eligible CS job dataset, skill groups, and skill rankings."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
@@ -56,7 +57,22 @@ def soft_skill_rankings_path(region: str = DEFAULT_BUILD_REGION) -> Path:
     return DATA_PROCESSED_DIR / filename
 
 
+@dataclass(frozen=True)
+class EligibleBuildResult:
+    """Files and tables produced by one eligible-job build."""
+
+    jobs_path: Path
+    groups_path: Path
+    hard_rankings_path: Path
+    soft_rankings_path: Path
+    eligible: pd.DataFrame
+    summary: pd.DataFrame
+    hard_rankings: pd.DataFrame
+    soft_rankings: pd.DataFrame
+
+
 def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
+    """Add extracted requirements, skills, and eligibility fields to postings."""
     annotated = df.copy()
     annotated["is_cs_tech"] = annotated["title"].map(is_cs_tech_role)
     annotated["min_years"] = annotated["description"].map(extract_min_years)
@@ -82,7 +98,8 @@ def annotate_postings(df: pd.DataFrame) -> pd.DataFrame:
 def build_eligible_dataset(
     source: Path | None = None,
     region: str = DEFAULT_BUILD_REGION,
-) -> tuple[Path, Path, Path, Path, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+) -> EligibleBuildResult:
+    """Keep eligible CS jobs for one region and write groups plus rankings."""
     region = normalize_region(region)
     input_path = source or region_slice_path(region)
     if not input_path.exists():
@@ -92,6 +109,7 @@ def build_eligible_dataset(
 
     DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     postings = pd.read_parquet(input_path)
+    # Check CS titles first so the US pass does not extract every non-tech row.
     cs_postings = postings[postings["title"].map(is_cs_tech_role)].copy()
     annotated = annotate_postings(cs_postings)
     eligible = annotated[annotated["eligibility_reason"].notna()].copy()
@@ -108,4 +126,13 @@ def build_eligible_dataset(
     summary.to_csv(groups_path, index=False)
     hard_rankings.to_csv(hard_path, index=False)
     soft_rankings.to_csv(soft_path, index=False)
-    return jobs_path, groups_path, hard_path, soft_path, eligible, summary, hard_rankings, soft_rankings
+    return EligibleBuildResult(
+        jobs_path=jobs_path,
+        groups_path=groups_path,
+        hard_rankings_path=hard_path,
+        soft_rankings_path=soft_path,
+        eligible=eligible,
+        summary=summary,
+        hard_rankings=hard_rankings,
+        soft_rankings=soft_rankings,
+    )

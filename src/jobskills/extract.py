@@ -1,10 +1,12 @@
-"""Extract skills, years of experience, and degree requirements from postings."""
+"""Extract hard skills, soft skills, years of experience, and degrees from postings."""
 
 from __future__ import annotations
 
 import re
 from typing import Iterable
 
+# Hard skills and tools share one dictionary. Rankings later split languages
+# and methods from named products, but extraction stores both in `skills`.
 SKILL_ALIASES: dict[str, tuple[str, ...]] = {
     "python": ("python",),
     "java": ("java",),
@@ -179,12 +181,15 @@ def _extract_from_patterns(text: str | None, patterns_by_skill: dict[str, tuple[
 
 
 def extract_skills(text: str | None) -> list[str]:
+    """Return hard skills and tools found in the posting text."""
     return _extract_from_patterns(text, _SKILL_PATTERNS)
 
 
 def extract_soft_skills(text: str | None) -> list[str]:
+    """Return the core soft skills found in the posting text."""
     return _extract_from_patterns(text, _SOFT_SKILL_PATTERNS)
 
 
 def skills_to_text(skills: Iterable[str]) -> str:
+    """Join extracted skills into the pipe-separated value stored on each job."""
     return "|".join(skills)

@@ -43,6 +43,7 @@ KEEP_COLUMNS = [
 
 
 def normalize_region(region: str | None) -> str:
+    """Return `socal` or `us`, defaulting to Southern California."""
     value = (region or DEFAULT_BUILD_REGION).strip().lower()
     if value not in SUPPORTED_REGIONS:
         supported = ", ".join(SUPPORTED_REGIONS)
@@ -60,14 +61,6 @@ def region_titles_path(region: str = DEFAULT_BUILD_REGION) -> Path:
     region = normalize_region(region)
     filename = SOCAL_2026_TITLES_FILENAME if region == "socal" else US_2026_TITLES_FILENAME
     return DATA_INTERIM_DIR / filename
-
-
-def socal_2026_path() -> Path:
-    return region_slice_path("socal")
-
-
-def socal_2026_titles_path() -> Path:
-    return region_titles_path("socal")
 
 
 def load_builtin_postings(path: Path | None = None) -> pd.DataFrame:
@@ -97,6 +90,7 @@ def filter_region_year(
     region: str = DEFAULT_BUILD_REGION,
     year: int = TARGET_YEAR,
 ) -> pd.DataFrame:
+    """Keep postings from one year and one supported region."""
     region = normalize_region(region)
     posted = pd.to_datetime(df["posted_at"], utc=True, errors="coerce")
     year_mask = posted.dt.year == year
@@ -109,6 +103,7 @@ def filter_region_year(
 
 
 def filter_socal_year(df: pd.DataFrame, year: int = TARGET_YEAR) -> pd.DataFrame:
+    """Keep Southern California postings from one year."""
     return filter_region_year(df, region="socal", year=year)
 
 
@@ -130,6 +125,7 @@ def build_region_slice(
     region: str = DEFAULT_BUILD_REGION,
     source: Path | None = None,
 ) -> tuple[Path, Path, pd.DataFrame]:
+    """Write the 2026 interim slice and title counts for one region."""
     region = normalize_region(region)
     DATA_INTERIM_DIR.mkdir(parents=True, exist_ok=True)
     postings = load_builtin_postings(source)
@@ -139,7 +135,3 @@ def build_region_slice(
     filtered.to_parquet(output, index=False)
     title_counts(filtered).to_csv(titles_output, index=False)
     return output, titles_output, filtered
-
-
-def build_socal_2026_slice(source: Path | None = None) -> tuple[Path, Path, pd.DataFrame]:
-    return build_region_slice("socal", source=source)

@@ -37,7 +37,7 @@ def _segment_is_southern_california(segment: str) -> bool:
 
 
 def is_southern_california(location: str | None) -> bool:
-    """Return True when any listed place is in the first Southern California slice."""
+    """Return True when any listed place is in the Southern California slice."""
     text = normalize_location(location)
     if not text:
         return False

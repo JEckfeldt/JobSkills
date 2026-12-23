@@ -2,6 +2,8 @@
 
 JobSkills is a Python and data science project that builds a cleaned dataset of computer science job postings and measures how titles relate to requested skills, years of experience, and other notable posting details.
 
+See [documentation/README.md](README.md) for the other notes in this folder.
+
 ## Current state
 
 Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has hard-skill and soft-skill rankings. Location is selected with `--region socal` or `--region us`.
@@ -49,9 +51,9 @@ The raw, interim, and processed data files stay local and are ignored by git.
 ## Decisions so far
 
 - Start with public job-posting datasets, then add APIs or site collection only if needed
-- Use postings from 2025 or 2026 only; the first slice keeps 2026 rows
-- First location slice: Southern California, San Diego through Los Angeles
-- Location can also be set to the whole United States with `--region us`
+- Use postings from 2025 or 2026 only; the current slices keep 2026 rows
+- Supported locations: Southern California and the whole United States
+- Location is selected with `--region socal` or `--region us`
 - Group jobs by hard skills and years of experience, then assign unifying titles
 - Keep soft skills in a separate column from hard skills
 - Keep only jobs that fit the current candidate profile
@@ -60,10 +62,14 @@ The raw, interim, and processed data files stay local and are ignored by git.
 
 ## Next steps
 
-1. Review the Southern California and US rankings, eligible jobs, and skill groups
-2. Expand the skill dictionary further if important tools are still missing
-3. Tighten clustering so similar groups merge more cleanly
-4. Add more city or state regions if a narrower slice than the whole US is useful
+The portfolio polish order is in [polish-next-steps.md](polish-next-steps.md).
+
+1. Finish the README presentation
+2. Add SQL rankings
+3. Add GitHub Actions tests
+4. Add a small read-only API
+5. Add one notebook or chart page
+6. Optional LLM pass for jobs with no extracted skills
 
 ## Commit log
 
@@ -79,3 +85,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [006-us-region-skill-groups](commits/006-us-region-skill-groups/notes.md) | `0a906ed` | Added a US location option and grouped eligible CS jobs nationwide |
 | [007-tools-soft-skills-rankings](commits/007-tools-soft-skills-rankings/notes.md) | `e9ab833` | Added common tools, a soft-skill column, and skill rankings |
 | [008-resume-skill-brief](commits/008-resume-skill-brief/notes.md) | `b19866f` | Added the US resume skill brief and clone/rebuild notes |
+| [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | pending | Cleaned up names and docs, and listed the next polish steps |

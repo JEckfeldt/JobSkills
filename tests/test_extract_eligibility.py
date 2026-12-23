@@ -1,7 +1,6 @@
 from jobskills.eligibility import eligibility_reason, is_eligible_job
 from jobskills.extract import extract_degrees, extract_min_years, extract_skills, extract_soft_skills
-from jobskills.group import skill_rankings
-from jobskills.group import assign_skill_groups, unifying_title
+from jobskills.group import assign_skill_groups, skill_rankings, unifying_title
 from jobskills.roles import is_cs_tech_role
 import pandas as pd
 

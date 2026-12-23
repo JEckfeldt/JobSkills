@@ -1,3 +1,3 @@
-"""JobSkills: extract skills and experience requirements from CS job postings."""
+"""JobSkills: collect CS job postings and extract skills, tools, and experience."""
 
 __version__ = "0.1.0"
