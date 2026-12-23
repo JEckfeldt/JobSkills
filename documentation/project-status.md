@@ -88,4 +88,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | `39f645b` | Cleaned up names and docs, and listed the next polish steps |
 | [010-readme-ranking-highlights](commits/010-readme-ranking-highlights/notes.md) | `8d742d1` | Added US ranking highlights to the README |
 | [011-sql-rankings](commits/011-sql-rankings/notes.md) | `8d37f77` | Added SQL rankings from a local SQLite database |
-| [012-ci-api-notebook](commits/012-ci-api-notebook/notes.md) | pending | Added GitHub Actions, a read-only API, and a US ranking notebook |
+| [012-ci-api-notebook](commits/012-ci-api-notebook/notes.md) | `9e8ac52` | Added GitHub Actions, a read-only API, and a US ranking notebook |
