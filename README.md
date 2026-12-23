@@ -20,6 +20,7 @@ The cleaned dataset can answer questions such as:
 5. **Group** eligible jobs by shared hard skills and assign a unifying title.
 6. **Export** eligible jobs, skill groups, and skill rankings.
 7. **Rank** hard skills, tools, and soft skills with SQL queries against a local SQLite database.
+8. **Serve** the rankings and eligible jobs through a local read-only API.
 
 ## Pipeline
 
@@ -33,6 +34,7 @@ Built In snapshot  ->  2026 region slice  ->  eligible CS jobs  ->  skill groups
 | Cleaning | `python -m jobskills filter-2026 --region socal\|us` | `data/interim/*_2026_builtin.parquet` |
 | Extraction and eligibility | `python -m jobskills build-eligible --region socal\|us` | eligible jobs, skill groups, pandas rankings, SQLite database, and SQL rankings in `data/processed/` |
 | SQL rankings | `python -m jobskills rank-sql --region socal\|us` | `data/processed/jobskills*.sqlite` and `sql_*_rankings*.csv` |
+| Read-only API | `python -m jobskills serve` | Local endpoints for rankings and jobs filtered by skill |
 
 ## Current scope
 
@@ -115,7 +117,9 @@ Download with `python -m jobskills download`. No Kaggle login is required. The f
 - **venv + pip** with `requirements.txt`
 - **pandas** / **NumPy** for tabular data work
 - **SQLite** and SQL queries in `sql/` for skill rankings
+- **FastAPI** for a local read-only rankings API
 - **pytest** for unit tests
+- **GitHub Actions** to run `pytest` on push and pull request
 
 ## Repository layout
 
@@ -132,9 +136,10 @@ JobSkills/
 │   ├── resume-skill-brief.md
 │   ├── polish-next-steps.md
 │   └── commits/        # one folder per commit, with notes on what was added
-├── notebooks/          # exploratory analysis
+├── notebooks/          # US skill-ranking charts
+├── .github/workflows/  # pytest on push and pull request
 ├── sql/                # SQLite schema and skill-ranking queries
-├── src/jobskills/      # collection, filtering, extraction, grouping, and SQL ranking code
+├── src/jobskills/      # collection, filtering, extraction, grouping, SQL ranking, and API code
 ├── tests/              # unit tests
 ├── .env.example
 ├── .gitignore
@@ -188,6 +193,23 @@ python -m jobskills rank-sql --region us
 pytest
 ```
 
+GitHub Actions also runs `pytest` on every push and pull request.
+
+7. Start the local read-only API after the processed files exist:
+
+```bash
+python -m jobskills serve
+```
+
+Then open `http://127.0.0.1:8000/docs`. Useful endpoints:
+
+- `GET /rankings/hard-skills?region=us`
+- `GET /rankings/tools?region=us`
+- `GET /rankings/soft-skills?region=us`
+- `GET /jobs?region=us&skill=python`
+
+8. Open `notebooks/us_skill_rankings.ipynb` to view the US ranking charts.
+
 ## Data and ethics
 
 Job postings can include personal or company-sensitive details. This project should:
@@ -200,7 +222,7 @@ Job postings can include personal or company-sensitive details. This project sho
 
 ## Status
 
-The Built In pipeline is working for Southern California and the United States. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build writes pandas rankings, a SQLite database, and SQL rankings for hard skills, tools, and soft skills.
+The Built In pipeline is working for Southern California and the United States. Eligible jobs keep hard skills and soft skills in separate columns. Skill groups use hard skills only. Each build writes pandas rankings, a SQLite database, and SQL rankings for hard skills, tools, and soft skills. GitHub Actions runs the tests, a local API serves the rankings, and a notebook charts the US results.
 
 To recreate the local files after cloning, run the setup commands above. The ranking highlights stay in this README even when the data files are absent.
 

@@ -1,16 +1,15 @@
 # Highest-value polish steps
 
-These are the next steps that make JobSkills stronger as a portfolio project. They add skills the current code does not yet demonstrate: SQL, API, and CI/CD. LLM work comes after those.
-
-Do these in order. Stop after step 4 if the goal is a resume-ready project soon.
+These steps make JobSkills stronger as a portfolio project. SQL, API, CI/CD, and the ranking notebook are now in place. An optional LLM pass is the remaining item.
 
 ## Already in place
 
 - Python pipeline for Built In 2026 postings
 - Southern California and US filters
 - Eligible CS jobs, hard skills, soft skills, groups, and rankings
-- pytest coverage for the current extract and filter rules
+- pytest coverage for the current extract, filter, SQL, and API rules
 - Resume skill brief in `documentation/resume-skill-brief.md`
+- GitHub Actions, a read-only API, and a US ranking notebook
 
 ## Step 1. Finish the repo presentation
 
@@ -22,19 +21,15 @@ Done. Eligible jobs load into SQLite, and the queries in `sql/` write hard-skill
 
 ## Step 3. Add GitHub Actions tests
 
-- Add a workflow that installs the package and runs `pytest` on push and pull request
-- This is enough CI/CD for the current repo
+Done. `.github/workflows/tests.yml` installs the package and runs `pytest` on push and pull request.
 
 ## Step 4. Add a small read-only API
 
-- Add FastAPI endpoints for US rankings and jobs filtered by skill
-- Keep it local and read-only
-- This makes API a real project skill
+Done. `python -m jobskills serve` starts FastAPI endpoints for rankings and jobs filtered by skill. The API stays local and read-only.
 
 ## Step 5. Add one notebook or chart page
 
-- Show the US hard-skill, tool, and soft-skill rankings
-- Include the main counts: 4,132 eligible US jobs, Python 44%, SQL 30%, API 26%
+Done. `notebooks/us_skill_rankings.ipynb` shows the US hard-skill, tool, and soft-skill rankings, including 4,132 eligible US jobs, Python 44%, SQL 30%, and API 26%.
 
 ## Step 6. Optional LLM pass
 

@@ -50,6 +50,13 @@ def main() -> None:
     )
     _add_region_argument(sql_parser)
 
+    serve_parser = subparsers.add_parser(
+        "serve",
+        help="Run the local read-only rankings API",
+    )
+    serve_parser.add_argument("--host", default="127.0.0.1", help="Host to bind")
+    serve_parser.add_argument("--port", type=int, default=8000, help="Port to bind")
+
     args = parser.parse_args()
     if args.command == "download":
         path = download_builtin_snapshot(force=args.force)
@@ -68,6 +75,12 @@ def main() -> None:
     if args.command == "rank-sql":
         sql_result = build_sql_rankings(region=args.region)
         _print_sql_rankings(args.region, sql_result)
+        return
+
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run("jobskills.api:app", host=args.host, port=args.port, reload=False)
         return
 
     result = build_eligible_dataset(region=args.region)

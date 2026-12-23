@@ -6,7 +6,7 @@ See [documentation/README.md](README.md) for the other notes in this folder.
 
 ## Current state
 
-Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has pandas rankings plus SQL rankings from a local SQLite database. Location is selected with `--region socal` or `--region us`.
+Candidate-specific datasets are built locally for Southern California and the whole United States. 2026 postings were reduced to CS roles that fit the current profile, then grouped by hard skills. Soft skills are stored separately, and each region has pandas rankings plus SQL rankings from a local SQLite database. Location is selected with `--region socal` or `--region us`. GitHub Actions runs the tests, a local API serves the rankings, and a notebook charts the US results.
 
 | Area | Status |
 | --- | --- |
@@ -15,7 +15,7 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Virtual environment and dependencies | In place locally |
 | Southern California and US location helpers | In place |
 | Selectable `--region socal` or `--region us` | In place |
-| Unit tests | Location, filter, extraction, and eligibility tests passing |
+| Unit tests | Location, filter, extraction, eligibility, SQL, and API tests passing |
 | Documentation of commits | In place |
 | Built In dataset download | Done locally in `data/raw/builtin_jobs.parquet` |
 | 2026 Southern California filter | Done locally in `data/interim/socal_2026_builtin.parquet` |
@@ -25,6 +25,9 @@ Candidate-specific datasets are built locally for Southern California and the wh
 | Skill groups and unifying titles | Done locally for SoCal and the US, using hard skills |
 | Hard-skill and soft-skill rankings | Done locally for SoCal and the US |
 | SQLite database and SQL skill rankings | Done locally for SoCal and the US |
+| GitHub Actions pytest workflow | In place |
+| Read-only rankings API | In place |
+| US skill-ranking notebook | In place at `notebooks/us_skill_rankings.ipynb` |
 | Resume skill brief | In place at `documentation/resume-skill-brief.md` |
 | README ranking highlights | In place |
 
@@ -66,10 +69,7 @@ The raw, interim, and processed data files stay local and are ignored by git.
 
 The portfolio polish order is in [polish-next-steps.md](polish-next-steps.md).
 
-1. Add GitHub Actions tests
-2. Add a small read-only API
-3. Add one notebook or chart page
-4. Optional LLM pass for jobs with no extracted skills
+1. Optional LLM pass for jobs with no extracted skills
 
 ## Commit log
 
@@ -88,3 +88,4 @@ Each commit has a folder under `documentation/commits/` that records what was ad
 | [009-repo-cleanup-polish-steps](commits/009-repo-cleanup-polish-steps/notes.md) | `39f645b` | Cleaned up names and docs, and listed the next polish steps |
 | [010-readme-ranking-highlights](commits/010-readme-ranking-highlights/notes.md) | `8d742d1` | Added US ranking highlights to the README |
 | [011-sql-rankings](commits/011-sql-rankings/notes.md) | `8d37f77` | Added SQL rankings from a local SQLite database |
+| [012-ci-api-notebook](commits/012-ci-api-notebook/notes.md) | pending | Added GitHub Actions, a read-only API, and a US ranking notebook |
