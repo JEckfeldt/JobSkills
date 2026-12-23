@@ -1,5 +1,6 @@
 # 013 — Resume project brief
 
+- **Commit:** `da59745`
 - **Date:** 2026-12-22
 - **Message:** Add a JobSkills project brief for the resume agent
 
